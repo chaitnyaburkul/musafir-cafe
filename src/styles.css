@@ -1,0 +1,282 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * मुसाफ़िर कैफ़े — Musafir Cafe
+ * A dusk-lit Himalayan cafe: fog teal, lantern amber, prayer-flag terracotta.
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+
+  --color-dusk: var(--dusk);
+  --color-mist: var(--mist);
+  --color-lantern: var(--lantern);
+  --color-flag: var(--flag);
+  --color-fog: var(--fog);
+
+  --font-display: "Yatra One", cursive;
+  --font-sans: "Work Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, monospace;
+}
+
+:root {
+  --radius: 0.875rem;
+
+  --dusk: oklch(0.24 0.026 200);
+  --mist: oklch(0.32 0.024 197);
+  --lantern: oklch(0.78 0.13 76);
+  --flag: oklch(0.6 0.14 33);
+  --fog: oklch(0.93 0.023 85);
+
+  --background: var(--dusk);
+  --foreground: var(--fog);
+  --card: var(--mist);
+  --card-foreground: var(--fog);
+  --popover: var(--mist);
+  --popover-foreground: var(--fog);
+  --primary: var(--lantern);
+  --primary-foreground: oklch(0.22 0.03 200);
+  --secondary: oklch(0.36 0.025 197);
+  --secondary-foreground: var(--fog);
+  --muted: oklch(0.34 0.02 197);
+  --muted-foreground: oklch(0.74 0.018 175);
+  --accent: var(--flag);
+  --accent-foreground: var(--fog);
+  --destructive: oklch(0.58 0.19 25);
+  --destructive-foreground: oklch(0.98 0 0);
+  --border: oklch(0.93 0.023 85 / 12%);
+  --input: oklch(0.93 0.023 85 / 18%);
+  --ring: var(--lantern);
+}
+
+.dark {
+  color-scheme: dark;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    overflow-x: hidden;
+  }
+}
+
+/* soft film grain over the illustration */
+@utility grain {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+@utility text-glow {
+  text-shadow: 0 0 28px color-mix(in oklab, var(--lantern) 35%, transparent);
+}
+
+/* drifting fog bands */
+@keyframes drift {
+  0% {
+    transform: translateX(-8%);
+  }
+  50% {
+    transform: translateX(8%);
+  }
+  100% {
+    transform: translateX(-8%);
+  }
+}
+
+@keyframes sway {
+  0%,
+  100% {
+    transform: rotate(-3.5deg);
+  }
+  50% {
+    transform: rotate(3.5deg);
+  }
+}
+
+@keyframes flicker {
+  0%,
+  100% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  45% {
+    opacity: 0.92;
+    transform: scale(1.05);
+  }
+  60% {
+    opacity: 0.5;
+    transform: scale(0.97);
+  }
+}
+
+@keyframes steam {
+  0% {
+    opacity: 0;
+    transform: translateY(6px) scaleX(0.9);
+  }
+  40% {
+    opacity: 0.5;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-34px) scaleX(1.5);
+  }
+}
+
+@keyframes bar {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes rain {
+  0% {
+    transform: translateY(-20vh);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(120vh);
+    opacity: 0;
+  }
+}
+
+@keyframes snow {
+  0% {
+    transform: translateY(-10vh) translateX(0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(110vh) translateX(20px);
+    opacity: 0;
+  }
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.2;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+@utility animate-drift {
+  animation: drift 22s ease-in-out infinite;
+}
+
+@utility animate-sway {
+  transform-origin: top center;
+  animation: sway 3.4s ease-in-out infinite;
+}
+
+@utility animate-flicker {
+  animation: flicker 3.6s ease-in-out infinite;
+}
+
+@utility animate-steam {
+  animation: steam 4.5s ease-out infinite;
+}
+
+@utility animate-bar {
+  animation: bar 1.1s ease-in-out infinite;
+}
+
+@utility animate-fade-up {
+  animation: fade-up 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@utility animate-rain {
+  animation: rain linear infinite;
+}
+
+@utility animate-snow {
+  animation: snow linear infinite;
+}
+
+@utility animate-twinkle {
+  animation: twinkle ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
